@@ -1,10 +1,11 @@
 import './App.css'
+import AppLayout from './components/layout/AppLayout'
 
 function App() {
   return (
-    <>
-      <h1>ProjectHub</h1>
-    </>
+    <AppLayout>
+      <h1>Dashboard Placeholder</h1>
+    </AppLayout>
   )
 }
 
