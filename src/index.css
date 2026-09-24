@@ -70,3 +70,37 @@ body {
   min-height: 100vh;
 }
 
+.app-layout{
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+}
+
+aside {
+  width: 260px;
+  background-color: #f9f8f9;
+  border-right: 1px solid var(--border);
+  padding: 24px;
+}
+
+header {
+  height: 64px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+}
