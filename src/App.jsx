@@ -6,8 +6,10 @@ import Projects from './pages/Projects'
 function App() {
   return (
     <AppLayout>
-      <Routes path="/" element={<Dashboard />}></Routes>
-      <Routes path="/projects" element={<Projects />}></Routes>
+      <Routes>
+      <Route path="/" element={<Dashboard />}></Route>
+      <Route path="/projects" element={<Projects />}></Route>
+      </Routes>
     </AppLayout>
   )
 }
