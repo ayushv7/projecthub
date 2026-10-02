@@ -1,10 +1,13 @@
 import './App.css'
 import AppLayout from './components/layout/AppLayout'
-
+import {Routes, Route} from 'react-router-dom'
+import Dashboard from './pages/Dashboard'
+import Projects from './pages/Projects'
 function App() {
   return (
     <AppLayout>
-      <h1>Dashboard Placeholder</h1>
+      <Routes path="/" element={<Dashboard />}></Routes>
+      <Routes path="/projects" element={<Projects />}></Routes>
     </AppLayout>
   )
 }
