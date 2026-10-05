@@ -2,5 +2,18 @@ nav{
     display: flex;
     flex-direction: column;
     gap: 8px;
+    
+}
+nav a{
+    text-decoration: none;
     color: black;
+    font-weight: 990;
+    background-color: rgba(43, 232, 232, 0.29);
+    text-align: center;
+    padding: 1em 2em;
+    border-radius: 13px;
+}
+
+.active{
+    background-color: rgb(43, 232, 232)
 }
