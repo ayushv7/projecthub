@@ -8,9 +8,9 @@ function Sidebar(){
     <>
     <aside>
         <nav>
-            {NAV_ITEMS.map((navs) => {
+            {NAV_ITEMS.map((navs) => (
                 <NavLink key={navs.name} to={navs.path}>{navs.name}</NavLink>
-            })}
+            ))}
         </nav>
     </aside>
     </>
