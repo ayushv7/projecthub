@@ -17,3 +17,8 @@ nav a{
 .active{
     background-color: rgb(43, 232, 232)
 }
+.card-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

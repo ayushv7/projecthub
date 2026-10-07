@@ -13,7 +13,7 @@ function ProjectCard({ project }) {
         >
           {status}
         </span>
-        <span className="categoroy-tag">{category}</span>
+        <span className="category-tag">{category}</span>
         <span className="updated-date">{updatedAt}</span>
       </div>
     </div>
