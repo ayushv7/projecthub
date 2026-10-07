@@ -21,8 +21,17 @@ nav a{
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1em;
+    text-align: center;
+    padding: 0em 1em;
 }
 .projects-grid{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.project-card{
+    border: 1px solid rgba(71, 54, 54, 0.62);
+    padding: 1.8em 2em;
+    margin: 0.4em;
+    border-radius: 20px;
 }

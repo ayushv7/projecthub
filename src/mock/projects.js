@@ -19,7 +19,7 @@ export const INITIAL_PROJECTS = [
     },
     {
         id: "proj-3",
-        title: "todo app",
+        title: "Todo app",
         description: "React App in web",
         status: "Completed",
         category: "Web",
