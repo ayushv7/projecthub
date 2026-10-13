@@ -1,4 +1,4 @@
-function ProjectCard({ project }) {
+function ProjectCard({ project, onTogglePin }) {
   const { title, description, status, category, isPinned, updatedAt } = project;
   return (
     <div className="project-card">
@@ -15,6 +15,9 @@ function ProjectCard({ project }) {
         </span>
         <span className="category-tag">{category}</span>
         <span className="updated-date">{updatedAt}</span>
+        <button className="pin-btn" onClick={() => onTogglePin(project.id)}>
+          {isPinned ? "📍" : "📌"}
+        </button>
       </div>
     </div>
   );
