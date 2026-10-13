@@ -4,11 +4,11 @@ import ProjectCard from "../components/projects/ProjectCard";
 
 function Projects() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
-  function handleTogglePin(ifToToggle) {
+  function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
         if (project.id == idToToggle) {
-          return { ...project, isPinned: !project.ispinned };
+          return { ...project, isPinned: !project.isPinned };
         }
         return project;
       }),
@@ -18,7 +18,7 @@ function Projects() {
     <>
       <div className="projects-grid">
         {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} onTogglePin={handleTogglePin}/>
         ))}
       </div>
     </>
