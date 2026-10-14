@@ -4,6 +4,10 @@ import ProjectCard from "../components/projects/ProjectCard";
 
 function Projects() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
+  const [searchQuery, setSearchQuery] = useState("");
+  const filteredProjects = projects.filter((project) =>
+    project.title.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
   function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
@@ -16,9 +20,16 @@ function Projects() {
   }
   return (
     <>
+        <div className="projects-toolbar">
+            
+        </div>
       <div className="projects-grid">
         {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} onTogglePin={handleTogglePin}/>
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onTogglePin={handleTogglePin}
+          />
         ))}
       </div>
     </>
