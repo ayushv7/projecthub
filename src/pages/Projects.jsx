@@ -20,11 +20,17 @@ function Projects() {
   }
   return (
     <>
-        <div className="projects-toolbar">
-            
-        </div>
+      <div className="projects-toolbar">
+        <input
+          type="text"
+          placeholder="Search projects..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="search-input"
+        />
+      </div>
       <div className="projects-grid">
-        {projects.map((project) => (
+        {filteredProjects.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
