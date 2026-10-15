@@ -5,9 +5,18 @@ import ProjectCard from "../components/projects/ProjectCard";
 function Projects() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("All");
   const filteredProjects = projects.filter((project) =>
     project.title.toLowerCase().includes(searchQuery.toLowerCase()),
   );
+
+  const STATUS_OPTIONS = [
+    "All",
+    "In Progress",
+    "Completed",
+    "Planning",
+    "On Hold",
+  ];
   function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
@@ -28,6 +37,17 @@ function Projects() {
           onChange={(e) => setSearchQuery(e.target.value)}
           className="search-input"
         />
+        <div className="status-filters">
+          {STATUS_OPTIONS.map((status) => (
+            <button
+              key={status}
+              className={`filter-btn ${selectedStatus === status ? "active" : ""}`}
+              onClick={() => setSelectedStatus(status)}
+            >
+              {status}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="projects-grid">
         {filteredProjects.map((project) => (
