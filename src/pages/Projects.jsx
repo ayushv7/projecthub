@@ -6,9 +6,11 @@ function Projects() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
-  const filteredProjects = projects.filter((project) =>
-    project.title.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const filteredProjects = projects.filter((project) => {
+    const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLocaleLowerCase());
+    const matchesStatus = selectedStatus === "All" || project.status === selectedStatus;
+    return matchesSearch && matchesStatus;
+  });
 
   const STATUS_OPTIONS = [
     "All",
@@ -49,15 +51,21 @@ function Projects() {
           ))}
         </div>
       </div>
-      <div className="projects-grid">
-        {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onTogglePin={handleTogglePin}
-          />
-        ))}
-      </div>
+      {filteredProjects.length === 0 ? (
+        <div className="empty-state">
+          <p>No projects found</p>
+        </div>
+      ) : (
+        <div className="projects-grid">
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onTogglePin={handleTogglePin}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }
