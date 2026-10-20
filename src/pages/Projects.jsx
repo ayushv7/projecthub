@@ -11,7 +11,6 @@ function Projects({projects, onTogglePin}) {
     const matchesStatus = selectedStatus === "All" || project.status === selectedStatus;
     return matchesSearch && matchesStatus;
   });
-  onTogglePin();
   const STATUS_OPTIONS = [
     "All",
     "In Progress",
@@ -52,7 +51,7 @@ function Projects({projects, onTogglePin}) {
             <ProjectCard
               key={project.id}
               project={project}
-              onTogglePin={handleTogglePin}
+              onTogglePin={onTogglePin}
             />
           ))}
         </div>
