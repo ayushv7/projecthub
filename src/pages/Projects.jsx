@@ -2,8 +2,8 @@ import { useState } from "react";
 import { INITIAL_PROJECTS } from "../mock/projects";
 import ProjectCard from "../components/projects/ProjectCard";
 
-function Projects() {
-  const [projects, setprojects] = useState(INITIAL_PROJECTS);
+function Projects({projects, onTogglePin}) {
+  
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const filteredProjects = projects.filter((project) => {
@@ -11,7 +11,7 @@ function Projects() {
     const matchesStatus = selectedStatus === "All" || project.status === selectedStatus;
     return matchesSearch && matchesStatus;
   });
-
+  onTogglePin();
   const STATUS_OPTIONS = [
     "All",
     "In Progress",
@@ -19,16 +19,7 @@ function Projects() {
     "Planning",
     "On Hold",
   ];
-  function handleTogglePin(idToToggle) {
-    setprojects(
-      projects.map((project) => {
-        if (project.id == idToToggle) {
-          return { ...project, isPinned: !project.isPinned };
-        }
-        return project;
-      }),
-    );
-  }
+  
   return (
     <>
       <div className="projects-toolbar">
