@@ -2,13 +2,15 @@ import { useState } from "react";
 import { INITIAL_PROJECTS } from "../mock/projects";
 import ProjectCard from "../components/projects/ProjectCard";
 
-function Projects({projects, onTogglePin}) {
-  
+function Projects({ projects, onTogglePin }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const filteredProjects = projects.filter((project) => {
-    const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLocaleLowerCase());
-    const matchesStatus = selectedStatus === "All" || project.status === selectedStatus;
+    const matchesSearch = project.title
+      .toLowerCase()
+      .includes(searchQuery.toLocaleLowerCase());
+    const matchesStatus =
+      selectedStatus === "All" || project.status === selectedStatus;
     return matchesSearch && matchesStatus;
   });
   const STATUS_OPTIONS = [
@@ -18,7 +20,7 @@ function Projects({projects, onTogglePin}) {
     "Planning",
     "On Hold",
   ];
-  
+
   return (
     <>
       <div className="projects-toolbar">
