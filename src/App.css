@@ -1,74 +1,73 @@
-nav{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-nav a{
-    text-decoration: none;
-    color: black;
-    font-weight: 990;
-    background-color: rgba(43, 232, 232, 0.29);
-    text-align: center;
-    padding: 1em 2em;
-    border-radius: 13px;
-}
-
-.active{
-    background-color: rgb(43, 232, 232)
-}
-.card-header{
-    display: flex;
-    align-items: center;
-    text-align: center;
-    padding: 0 1em;
-}
-.unpin{
-    justify-content: center;
-}
-.pin{
-    justify-content: space-between;
-    gap: 0.1em;
-}
-.projects-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-.project-card{
-    border: 1px solid rgba(71, 54, 54, 0.62);
-    padding: 1.8em 0.6em;
-    margin: 0.4em;
-    border-radius: 20px;
-    text-align: center;
-}
-.in-progress{
-    color: rgba(0, 0, 139, 0.5);
-    background-color: rgba(4, 95, 95, 0.657);
-}
-.completed{
-    background-color: rgba(144, 238, 144, 0.521);
-    color: darkgreen;
-}
-.planning{
-    background-color: rgba(170, 22, 170, 0.602);
-    color: rgb(64, 1, 64);
-}
-.on-hold{
-    background-color: rgba(237, 35, 9, 0.551);
-    color: rgb(131, 1, 1);
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 990;
+  background-color: rgba(43, 232, 232, 0.29);
+  text-align: center;
+  padding: 1em 2em;
+  border-radius: 13px;
 }
 
-.status-badge{
-    padding: 0.2em;
-    border-radius: 8px;
-    margin: 0.2em;
-    font-size: 0.7rem;
+.active {
+  background-color: rgb(43, 232, 232);
 }
-.category-tag{
-    font-size: 0.9rem;
-    margin: 0.2rem;
+.card-header {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 0 1em;
 }
-.updated-date{
-    font-size: 0.8rem;
-    margin: 0.2rem;
+.unpin {
+  justify-content: center;
+}
+.pin {
+  justify-content: space-between;
+  gap: 0.1em;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.project-card {
+  border: 1px solid rgba(71, 54, 54, 0.62);
+  padding: 1.8em 0.6em;
+  margin: 0.4em;
+  border-radius: 20px;
+  text-align: center;
+}
+.in-progress {
+  color: rgba(0, 0, 139, 0.5);
+  background-color: rgba(4, 95, 95, 0.657);
+}
+.completed {
+  background-color: rgba(144, 238, 144, 0.521);
+  color: darkgreen;
+}
+.planning {
+  background-color: rgba(170, 22, 170, 0.602);
+  color: rgb(64, 1, 64);
+}
+.on-hold {
+  background-color: rgba(237, 35, 9, 0.551);
+  color: rgb(131, 1, 1);
+}
+
+.status-badge {
+  padding: 0.2em;
+  border-radius: 8px;
+  margin: 0.2em;
+  font-size: 0.7rem;
+}
+.category-tag {
+  font-size: 0.9rem;
+  margin: 0.2rem;
+}
+.updated-date {
+  font-size: 0.8rem;
+  margin: 0.2rem;
 }
