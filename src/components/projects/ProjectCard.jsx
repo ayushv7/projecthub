@@ -2,7 +2,7 @@ function ProjectCard({ project, onTogglePin }) {
   const { title, description, status, category, isPinned, updatedAt } = project;
   return (
     <div className="project-card">
-      <div className={`card-header ${isPinned ? "pin": "unpin"}`}>
+      <div className={`card-header ${isPinned ? "pin" : "unpin"}`}>
         {isPinned && <span>📍️</span>}
         <h3 className="title">{title}</h3>
       </div>
