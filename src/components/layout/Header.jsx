@@ -1,9 +1,9 @@
-function Header(){
-    return(
+function Header() {
+  return (
     <>
-    <header>header</header>
+      <header>header</header>
     </>
-    )
-};
+  );
+}
 
 export default Header;
