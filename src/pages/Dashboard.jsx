@@ -1,4 +1,8 @@
-function Dashboard() {
+function Dashboard({projects}) {
+  const totalProjects = projects.length;
+  const inProgressCount = projects.filter(p => p.status === "In Progress").length;
+  const completedCount = projects.filter(p => p.status === "Completed").length;
+  const pinnedProjects = projects.filter(p => p.isPinned);
   return (
     <>
       <div className="dashboard-container">
@@ -20,7 +24,7 @@ function Dashboard() {
         </div>
         <div className="pinned-section">
           <h2>Pinned Projects</h2>
-          {}
+          {pinnedProjects.length === 0 ? "NO pinned projects" : pinnedProjects }
         </div>
       </div>
     </>
