@@ -1,10 +1,10 @@
-import './App.css'
-import AppLayout from './components/layout/AppLayout'
-import {Routes, Route} from 'react-router-dom'
-import Dashboard from './pages/Dashboard'
-import Projects from './pages/Projects'
-import { useState } from 'react'
-import { INITIAL_PROJECTS } from './mock/projects'
+import "./App.css";
+import AppLayout from "./components/layout/AppLayout";
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Projects from "./pages/Projects";
+import { useState } from "react";
+import { INITIAL_PROJECTS } from "./mock/projects";
 function App() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
   function handleTogglePin(idToToggle) {
@@ -20,11 +20,16 @@ function App() {
   return (
     <AppLayout>
       <Routes>
-      <Route path="/" element={<Dashboard projects={projects}/>}></Route>
-      <Route path="/projects" element={<Projects projects={projects} onTogglePin={handleTogglePin} />}></Route>
+        <Route path="/" element={<Dashboard projects={projects} />}></Route>
+        <Route
+          path="/projects"
+          element={
+            <Projects projects={projects} onTogglePin={handleTogglePin} />
+          }
+        ></Route>
       </Routes>
     </AppLayout>
-  )
+  );
 }
 
-export default App
+export default App;
