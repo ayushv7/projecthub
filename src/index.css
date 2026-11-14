@@ -97,11 +97,12 @@ aside {
   padding: 24px;
 }
 
+
 header {
   height: 64px;
   border-bottom: 1px solid var(--border);
   padding: 0 32px;
   display: flex;
   align-items: center;
-  
+
 }
