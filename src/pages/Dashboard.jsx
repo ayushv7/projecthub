@@ -1,3 +1,5 @@
+import ProjectCard from "../components/projects/ProjectCard";
+
 function Dashboard({ projects }) {
   const totalProjects = projects.length;
   const inProgressCount = projects.filter(
@@ -28,7 +30,15 @@ function Dashboard({ projects }) {
         </div>
         <div className="pinned-section">
           <h2>Pinned Projects</h2>
-          {pinnedProjects.length === 0 ? "NO pinned projects" : pinnedProjects}
+          {pinnedProjects.length === 0 ? (
+            <p>No pinned projects</p>
+          ) : (
+            <div className="projects-grid">
+              {pinnedProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </>
