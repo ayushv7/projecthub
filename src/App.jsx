@@ -20,7 +20,7 @@ function App() {
   return (
     <AppLayout>
       <Routes>
-        <Route path="/" element={<Dashboard projects={projects} />}></Route>
+        <Route path="/" element={<Dashboard projects={projects} onTogglePin={handleTogglePin} />}></Route>
         <Route
           path="/projects"
           element={

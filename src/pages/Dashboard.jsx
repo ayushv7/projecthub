@@ -1,6 +1,6 @@
 import ProjectCard from "../components/projects/ProjectCard";
 
-function Dashboard({ projects }) {
+function Dashboard({ projects, onTogglePin }) {
   const totalProjects = projects.length;
   const inProgressCount = projects.filter(
     (p) => p.status === "In Progress",
@@ -35,7 +35,7 @@ function Dashboard({ projects }) {
           ) : (
             <div className="projects-grid">
               {pinnedProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+                <ProjectCard key={project.id} project={project} onTogglePin={onTogglePin}/>
               ))}
             </div>
           )}
