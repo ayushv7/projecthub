@@ -17,14 +17,26 @@ function App() {
       }),
     );
   }
+  function handleAddProject(newProject) {
+    setprojects([newProject, ...projects]);
+  }
   return (
     <AppLayout>
       <Routes>
-        <Route path="/" element={<Dashboard projects={projects} onTogglePin={handleTogglePin} />}></Route>
+        <Route
+          path="/"
+          element={
+            <Dashboard projects={projects} onTogglePin={handleTogglePin} />
+          }
+        ></Route>
         <Route
           path="/projects"
           element={
-            <Projects projects={projects} onTogglePin={handleTogglePin} />
+            <Projects
+              projects={projects}
+              onTogglePin={handleTogglePin}
+              onAddProject={handleAddProject}
+            />
           }
         ></Route>
       </Routes>
