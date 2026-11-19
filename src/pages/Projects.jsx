@@ -5,6 +5,7 @@ import ProjectCard from "../components/projects/ProjectCard";
 function Projects({ projects, onTogglePin }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const filteredProjects = projects.filter((project) => {
     const matchesSearch = project.title
       .toLowerCase()
