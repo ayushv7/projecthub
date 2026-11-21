@@ -19,7 +19,7 @@ function NewProjectModal({ isOpen, onClose, onAddProject }) {
       category,
       status,
       isPinned: false,
-      updatedAt: newDate().toISOString().split("T")[0],
+      updatedAt: new Date().toISOString().split("T")[0],
     });
 
     setTitle("");
@@ -58,9 +58,7 @@ function NewProjectModal({ isOpen, onClose, onAddProject }) {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
-                <option value="Web">
-                  <Web></Web>
-                </option>
+                <option value="Web">Web</option>
                 <option value="Mobile">Mobile</option>
                 <option value="DevOps">DevOps</option>
                 <option value="Design">Design</option>
