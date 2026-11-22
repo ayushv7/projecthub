@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { INITIAL_PROJECTS } from "../mock/projects";
 import ProjectCard from "../components/projects/ProjectCard";
+import NewProjectModal from "../components/projects/NewProjectModal";
 
-function Projects({ projects, onTogglePin }) {
+function Projects({ projects, onTogglePin, onAddProject }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -25,6 +26,9 @@ function Projects({ projects, onTogglePin }) {
   return (
     <>
       <div className="projects-toolbar">
+        <button className="btn-primary" onClick={() => setIsModalOpen(true)}>
+          + New Project
+        </button>
         <input
           type="text"
           placeholder="Search projects..."
@@ -59,6 +63,7 @@ function Projects({ projects, onTogglePin }) {
           ))}
         </div>
       )}
+      <NewProjectModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onAddProject={onAddProject}></NewProjectModal>
     </>
   );
 }
