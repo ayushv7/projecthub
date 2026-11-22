@@ -63,7 +63,7 @@ function Projects({ projects, onTogglePin, onAddProject }) {
           ))}
         </div>
       )}
-      <NewProjectModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onAddProject={onAddProject}></NewProjectModal>
+      <NewProjectModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onAddProject={onAddProject}/>
     </>
   );
 }
