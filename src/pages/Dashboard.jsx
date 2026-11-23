@@ -1,6 +1,6 @@
 import ProjectCard from "../components/projects/ProjectCard";
 
-function Dashboard({ projects, onTogglePin }) {
+function Dashboard({ projects, onTogglePin, onDeleteProject }) {
   const totalProjects = projects.length;
   const inProgressCount = projects.filter(
     (p) => p.status === "In Progress",

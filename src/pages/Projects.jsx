@@ -3,7 +3,7 @@ import { INITIAL_PROJECTS } from "../mock/projects";
 import ProjectCard from "../components/projects/ProjectCard";
 import NewProjectModal from "../components/projects/NewProjectModal";
 
-function Projects({ projects, onTogglePin, onAddProject }) {
+function Projects({ projects, onTogglePin, onAddProject, onDeleteProject }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -59,6 +59,7 @@ function Projects({ projects, onTogglePin, onAddProject }) {
               key={project.id}
               project={project}
               onTogglePin={onTogglePin}
+              onDeleteProject={onDeleteProject}
             />
           ))}
         </div>

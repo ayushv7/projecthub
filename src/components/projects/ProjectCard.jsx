@@ -1,4 +1,4 @@
-function ProjectCard({ project, onTogglePin }) {
+function ProjectCard({ project, onTogglePin, onDeleteProject }) {
   const { title, description, status, category, isPinned, updatedAt } = project;
   return (
     <div className="project-card">
@@ -17,6 +17,13 @@ function ProjectCard({ project, onTogglePin }) {
         <span className="updated-date">{updatedAt}</span>
         <button className="pin-btn" onClick={() => onTogglePin(project.id)}>
           {isPinned ? "📍" : "📌"}
+        </button>
+        <button
+          className="delete-btn"
+          onClick={() => onDeleteProject(project.id)}
+          title="Delete project"
+        >
+          🗑️
         </button>
       </div>
     </div>

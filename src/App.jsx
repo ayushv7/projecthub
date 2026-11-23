@@ -20,13 +20,20 @@ function App() {
   function handleAddProject(newProject) {
     setprojects([newProject, ...projects]);
   }
+  function handleDeleteProject(idToDelete) {
+    setprojects(projects.filter((project) => project.id !== idToDelete));
+  }
   return (
     <AppLayout>
       <Routes>
         <Route
           path="/"
           element={
-            <Dashboard projects={projects} onTogglePin={handleTogglePin} />
+            <Dashboard
+              projects={projects}
+              onTogglePin={handleTogglePin}
+              onDeleteProject={handleDeleteProject}
+            />
           }
         ></Route>
         <Route
@@ -36,6 +43,7 @@ function App() {
               projects={projects}
               onTogglePin={handleTogglePin}
               onAddProject={handleAddProject}
+              onDeleteProject={handleDeleteProject}
             />
           }
         ></Route>
