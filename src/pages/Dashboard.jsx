@@ -35,7 +35,7 @@ function Dashboard({ projects, onTogglePin, onDeleteProject }) {
           ) : (
             <div className="projects-grid">
               {pinnedProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} onTogglePin={onTogglePin}/>
+                <ProjectCard key={project.id} project={project} onTogglePin={onTogglePin} onDeleteProject={onDeleteProject}/>
               ))}
             </div>
           )}

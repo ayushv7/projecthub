@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import { useState } from "react";
 import { INITIAL_PROJECTS } from "./mock/projects";
+import { useEffect } from "react";
 function App() {
   const [projects, setprojects] = useState(INITIAL_PROJECTS);
   function handleTogglePin(idToToggle) {
