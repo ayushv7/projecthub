@@ -7,7 +7,13 @@ import { useState } from "react";
 import { INITIAL_PROJECTS } from "./mock/projects";
 import { useEffect } from "react";
 function App() {
-  const [projects, setprojects] = useState(INITIAL_PROJECTS);
+  const [projects, setprojects] = useState(() => {
+    const saved = localStorage.getItem("projecthub_projects");
+    return saved ? JSON.parse(saved) : INITIAL_PROJECTS;
+  });
+  useEffect(() => {
+    localStorage.setItem("projecthub_projects", JSON.stringify(projects));
+  }, [projects]);
   function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
