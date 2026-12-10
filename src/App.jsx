@@ -1,5 +1,6 @@
 import "./App.css";
 import AppLayout from "./components/layout/AppLayout";
+import ProjectDetails from "./pages/ProjectDetails";
 import { Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
@@ -54,6 +55,7 @@ function App() {
             />
           }
         ></Route>
+        <Route path="/projects/:id" element={<ProjectDetails projects={projects}/>}/>
       </Routes>
     </AppLayout>
   );
