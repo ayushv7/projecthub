@@ -5,7 +5,9 @@ function ProjectCard({ project, onTogglePin, onDeleteProject }) {
     <div className="project-card">
       <div className={`card-header ${isPinned ? "pin" : "unpin"}`}>
         {isPinned && <span>📍️</span>}
+        <Link to={/projects/${project.id}}>
         <h3 className="title">{title}</h3>
+        </Link>
       </div>
       <p className="description">{description}</p>
       <div className="card-footer">
