@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import { useState } from "react";
 import { INITIAL_PROJECTS } from "./mock/projects";
+import { INITIAL_TASKS } from "./mock/tasks";
 import { useEffect } from "react";
 function App() {
   const [projects, setprojects] = useState(() => {
@@ -15,6 +16,13 @@ function App() {
   useEffect(() => {
     localStorage.setItem("projecthub_projects", JSON.stringify(projects));
   }, [projects]);
+  const [tasks, settasks] = useState(() => {
+    const saved = localStorage.getItem("projecthub_tasks");
+    return saved ? JSON.parse(saved) : INITIAL_TASKS;
+  });
+  useEffect(() => {
+    localStorage.setItem("projecthub_tasks", JSON.stringify(tasks));
+  }, [tasks]);
   function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
