@@ -41,15 +41,29 @@ function App() {
     );
   }
 
+  function handleUpdateTaskStatus(taskId, newStatus){
+    settasks(tasks.map((task) => {
+      if(task.id == taskId){
+        return{...task, status:newStatus}
+      }
+      return task;
+    }));
+  }
 
   function handleAddProject(newProject) {
     setprojects([newProject, ...projects]);
   }
-
+  function handleAddTask(newTask){
+    settasks([newTask, ...tasks]);
+  }
 
   function handleDeleteProject(idToDelete) {
     setprojects(projects.filter((project) => project.id !== idToDelete));
-    settasks(tasks.filter((task) => task.projectid !== idToDelete));
+    settasks(tasks.filter((task) => task.projectId !== idToDelete));
+  }
+
+  function handleDeleteTask(taskId){
+    settasks(tasks.filter((task) => task.id !== taskId));
   }
 
 
