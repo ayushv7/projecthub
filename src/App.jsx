@@ -8,21 +8,28 @@ import { useState } from "react";
 import { INITIAL_PROJECTS } from "./mock/projects";
 import { INITIAL_TASKS } from "./mock/tasks";
 import { useEffect } from "react";
+
+
 function App() {
   const [projects, setprojects] = useState(() => {
     const saved = localStorage.getItem("projecthub_projects");
     return saved ? JSON.parse(saved) : INITIAL_PROJECTS;
   });
+
   useEffect(() => {
     localStorage.setItem("projecthub_projects", JSON.stringify(projects));
   }, [projects]);
+
   const [tasks, settasks] = useState(() => {
     const saved = localStorage.getItem("projecthub_tasks");
     return saved ? JSON.parse(saved) : INITIAL_TASKS;
   });
+
   useEffect(() => {
     localStorage.setItem("projecthub_tasks", JSON.stringify(tasks));
   }, [tasks]);
+
+
   function handleTogglePin(idToToggle) {
     setprojects(
       projects.map((project) => {
@@ -33,12 +40,20 @@ function App() {
       }),
     );
   }
+
+
   function handleAddProject(newProject) {
     setprojects([newProject, ...projects]);
   }
+
+
   function handleDeleteProject(idToDelete) {
     setprojects(projects.filter((project) => project.id !== idToDelete));
+    settasks(tasks.filter((task) => task.projectid !== idToDelete));
   }
+
+
+
   return (
     <AppLayout>
       <Routes>
@@ -51,7 +66,8 @@ function App() {
               onDeleteProject={handleDeleteProject}
             />
           }
-        ></Route>
+        >
+        </Route>
         <Route
           path="/projects"
           element={
@@ -62,8 +78,12 @@ function App() {
               onDeleteProject={handleDeleteProject}
             />
           }
-        ></Route>
-        <Route path="/projects/:id" element={<ProjectDetails projects={projects}/>}/>
+        >
+        </Route>
+        <Route
+          path="/projects/:id"
+          element={<ProjectDetails projects={projects} tasks={tasks} onAddTask={handleAddTask} onUpdateTaskStatus={handleUpdateTaskStatus} onDeleteTask={handleDeleteTask} />}
+        />
       </Routes>
     </AppLayout>
   );
