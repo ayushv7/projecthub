@@ -1,9 +1,15 @@
 import { useParams, Link } from "react-router-dom";
-
-function ProjectDetails({projects}){
+import { useState } from "react";
+function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDeleteTask}){
     const { id } = useParams();
+    const [newTaskTitile, setNewTaskTitle] = useState("");
+    const projectTasks = tasks.filter((t) => t.projectId === id);
     const project  = projects.find((p) => p.id === id);
     if(!project) return (<><p>Project not found</p> <Link to="/projects">Back</Link></>);
+    function handleSubmit(e){
+        e.preventDefault();
+        
+    }
     return(
         <><Link to="/projects"> Back to Projects</Link>
         <div className="project-detail">
