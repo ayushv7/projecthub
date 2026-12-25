@@ -8,7 +8,9 @@ function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDelet
     if(!project) return (<><p>Project not found</p> <Link to="/projects">Back</Link></>);
     function handleSubmit(e){
         e.preventDefault();
-        
+        if(!newTaskTitile.trim())
+            return
+        onAddTask({ id: `\task-${Date.now()}`, projectId: id, title: newTaskTitle.trim(), status: "To Do" })
     }
     return(
         <><Link to="/projects"> Back to Projects</Link>
@@ -19,6 +21,10 @@ function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDelet
             <h4>{project.category}</h4>
             <h4>{project.updatedAt}</h4>
         </div>
+        <form className="add-task-form" onSubmit={handleSubmit}>
+            <input></input>
+            <button>Add Task</button>
+        </form>
         </>
     );
 }
