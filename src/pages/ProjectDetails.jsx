@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDeleteTask}){
     const { id } = useParams();
-    const [newTaskTitile, setNewTaskTitle] = useState("");
+    const [newTaskTitle, setNewTaskTitle] = useState("");
     const projectTasks = tasks.filter((t) => t.projectId === id);
     const project  = projects.find((p) => p.id === id);
     if(!project) return (<><p>Project not found</p> <Link to="/projects">Back</Link></>);
@@ -10,7 +10,8 @@ function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDelet
         e.preventDefault();
         if(!newTaskTitile.trim())
             return
-        onAddTask({ id: `\task-${Date.now()}`, projectId: id, title: newTaskTitle.trim(), status: "To Do" })
+        onAddTask({ id: `task-${Date.now()}`, projectId: id, title: newTaskTitle.trim(), status: "To Do" })
+        setNewTaskTitle("");
     }
     return(
         <><Link to="/projects"> Back to Projects</Link>
@@ -22,9 +23,10 @@ function ProjectDetails({projects, tasks, onAddTask, onUpdateTaskStatus, onDelet
             <h4>{project.updatedAt}</h4>
         </div>
         <form className="add-task-form" onSubmit={handleSubmit}>
-            <input></input>
-            <button>Add Task</button>
+            <input type="text" placeholder="New task title..." value={newTaskTitle} onChange={(e) => setNewTaskTitle(e.target.value)}/>
+            <button type="submit">Add Task</button>
         </form>
+        
         </>
     );
 }
